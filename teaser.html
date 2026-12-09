@@ -54,5 +54,17 @@ let on=false;try{on=localStorage.getItem('sbcc')==='1'}catch(e){}
 if(v.textTracks)v.textTracks.addEventListener('change',()=>{const t=tr();const s=!!t&&t.mode==='showing';b.setAttribute('aria-pressed',s);b.textContent='CC Captions: '+(s?'On':'Off')});
 set(on)})();
 </script>
+<script>
+(()=>{try{if(!/^https?:$/.test(location.protocol)||!/(^|\.)sbpool\.net$/i.test(location.hostname)||/bot|crawl|spider|preview|headless/i.test(navigator.userAgent))return;
+const U='https://enncimfagbwriiywobet.supabase.co/rest/v1/rpc/log_visit',K='sb_publishable_RxpwzEXvx7bBdzeOy1xVpg_ulV0OD7G';
+let v='';try{v=localStorage.getItem('sbvid')||''}catch(e){}
+if(!/^[A-Za-z0-9_-]{8,64}$/.test(v)){v=(crypto.randomUUID?crypto.randomUUID():String(Math.random()).slice(2)+Date.now()).replace(/[^A-Za-z0-9]/g,'').slice(0,32);try{localStorage.setItem('sbvid',v)}catch(e){}}
+let rf='';try{const u=new URL(document.referrer);if(u.hostname&&u.hostname!==location.hostname)rf=u.hostname.replace(/^www\./,'')}catch(e){}
+if(!rf&&/[?&]ref=([\w.-]+)/.test(location.search))rf=RegExp.$1;
+const sent={};const log=ev=>{if(sent[ev])return;sent[ev]=1;try{fetch(U,{method:'POST',keepalive:true,headers:{apikey:K,'Content-Type':'application/json'},body:JSON.stringify({p_vid:v,p_page:'teaser',p_event:ev,p_tz:(Intl.DateTimeFormat().resolvedOptions().timeZone||'').slice(0,60),p_ref:rf||null,p_mobile:/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)||matchMedia('(pointer:coarse)').matches})}).catch(()=>{})}catch(e){}};
+const vd=document.querySelector('video');log('view');
+if(vd){vd.addEventListener('play',()=>log('play'));vd.addEventListener('ended',()=>log('done'))}
+const c=document.querySelector('.cta');if(c)c.addEventListener('click',()=>log('cta'))}catch(e){}})();
+</script>
 </body>
 </html>
