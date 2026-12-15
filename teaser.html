@@ -5,15 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Video tour · Rich G Superbowl Extravaganza Online Pool</title>
 <meta name="description" content="A 5-minute tour of the Rich G Superbowl Extravaganza Online Pool: create an account, claim boxes, Quick Picks, paying, game day and 20+ years of pool history.">
-<meta property="og:type" content="video.other">
+<meta property="og:type" content="website">
 <meta property="og:title" content="Rich G Superbowl Extravaganza Online Pool: 5-minute video tour">
 <meta property="og:description" content="Claim boxes, Quick Picks, pay in a tap, watch your box light up on game day. Create your account at sbpool.net.">
 <meta property="og:url" content="https://sbpool.net/teaser">
 <meta property="og:image" content="https://sbpool.net/teaser-poster.jpg">
-<meta property="og:video" content="https://sbpool.net/teaser.mp4">
-<meta property="og:video:type" content="video/mp4">
-<meta property="og:video:width" content="1920">
-<meta property="og:video:height" content="1080">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://sbpool.net/teaser-poster.jpg">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -37,11 +33,15 @@ video::cue{font-size:clamp(14px,2.2vw,26px);background:rgba(0,0,0,.75)}
 <p class="sub">The 5-minute video tour</p>
 <div class="wrap">
 <video controls playsinline preload="metadata" poster="teaser-poster.jpg">
-<source src="teaser.mp4" type="video/mp4">
+<source src="teaser.mp4" type="video/mp4" id="vsrc">
 <track kind="captions" src="teaser.vtt" srclang="en" label="English">
 Your browser can't play this video. <a href="teaser.mp4" style="color:#ffd54a">Download it here</a>.
 </video>
 </div>
+<script>
+(()=>{try{const small=Math.min(screen.width,screen.height)<=900||/iPhone|iPod|Android.+Mobile/i.test(navigator.userAgent);if(!small)return;const v=document.querySelector('video'),s=document.getElementById('vsrc');s.src='teaser-720.mp4';v.load();const a=document.getElementById('vdirect');if(a)a.href='teaser-720.mp4'}catch(e){}})();
+</script>
+<p class="note" style="margin-top:8px">Video not playing? <a id="vdirect" href="teaser.mp4" style="color:#ffd54a">Open it directly</a></p>
 <button type="button" class="ccb" id="ccb" aria-pressed="false">CC Captions: Off</button>
 <a class="cta" href="./?signup=1">Create your account at sbpool.net</a>
 <p class="note">Best on a desktop · works on your phone, too</p>
