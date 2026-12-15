@@ -38,10 +38,10 @@ video::cue{font-size:clamp(14px,2.2vw,26px);background:rgba(0,0,0,.75)}
 Your browser can't play this video. <a href="teaser.mp4" style="color:#ffd54a">Download it here</a>.
 </video>
 </div>
+<p class="note" style="margin-top:8px">Video not playing? <a id="vdirect" href="teaser.mp4" style="color:#ffd54a">Open it directly</a></p>
 <script>
 (()=>{try{const small=Math.min(screen.width,screen.height)<=900||/iPhone|iPod|Android.+Mobile/i.test(navigator.userAgent);if(!small)return;const v=document.querySelector('video'),s=document.getElementById('vsrc');s.src='teaser-720.mp4';v.load();const a=document.getElementById('vdirect');if(a)a.href='teaser-720.mp4'}catch(e){}})();
 </script>
-<p class="note" style="margin-top:8px">Video not playing? <a id="vdirect" href="teaser.mp4" style="color:#ffd54a">Open it directly</a></p>
 <button type="button" class="ccb" id="ccb" aria-pressed="false">CC Captions: Off</button>
 <a class="cta" href="./?signup=1">Create your account at sbpool.net</a>
 <p class="note">Best on a desktop · works on your phone, too</p>
