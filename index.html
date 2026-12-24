@@ -1447,7 +1447,7 @@ function lsQdef(){const P=(n,t,o,r,w,line)=>({n,t,o,r:Array.isArray(r)?r:o.map((
 P(1,'National Anthem Length',['under {L} seconds','over {L} seconds'],1,1,120.5),
 P(2,'Opening coin toss',['heads','tails'],1,1),
 P(3,'Who will win the game?',AB,2,2),
-P(4,'Winner wins by',['1 to 3 points','4 to 7 points','8 to 13 points','14 to 20 points','21 or more points'],4,1),
+P(4,'Winner wins by',['1 to 3 points','4 to 7 points','8 to 13 points','14 to 20 points','21 or more points'],[5,3,3,4,5],1),
 P(5,'Which team scores first?',AB,1,1),
 P(6,'Which team reaches 10 points first?',AB,2,1),
 N(7,'Total points, both teams combined, after Q1',6),
@@ -1858,7 +1858,7 @@ let UC={t:null,o:0,b:null,n:[]},ADU={rows:null,err:'',busy:false,at:0,sk:'create
 const fmtDur=s=>{s=Math.round(s||0);if(s<=0)return '–';if(s<60)return '<1m';const m=Math.floor(s/60),h=Math.floor(m/60);return h?h+'h '+String(m%60).padStart(2,'0')+'m':m+'m'};
 const fmtWhen=(iso,dOnly)=>{if(!iso)return '–';const d=new Date(iso);if(dOnly&&!isNaN(d))return d.toLocaleDateString('en-US',{month:'short',day:'numeric'})+(d.getFullYear()===new Date().getFullYear()?'':' '+d.getFullYear());return isNaN(d)?'–':d.toLocaleDateString('en-US',{month:'short',day:'numeric'})+(d.getFullYear()===new Date().getFullYear()?'':' '+d.getFullYear())+', '+d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'})};
 function ucBuyTip(){let tot=0,cl=0,pd=0;try{for(const k of POOLS()){const P=S.pools[k];tot+=NB(k);for(const i in P.names)if(P.names[i]){cl++;if(P.paid&&P.paid[i])pd++}}}catch(e){}const b=UC.b,pl=b+' player'+(b===1?'':'s')+' with an account',nt='';if(!tot)return pl+' '+(b===1?'has':'have')+' claimed boxes so far.';if(!cl)return 'No boxes have been claimed yet.';if(cl<tot)return cl+' of '+tot+' boxes are claimed so far'+(pd?' ('+pd+' paid)':'')+'. '+pl+(b===1?' holds':' hold')+' boxes.'+nt;if(pd<tot)return 'All '+tot+' boxes are claimed. '+(tot-pd)+' still unpaid. '+pl+(b===1?' holds':' hold')+' boxes.'+nt;return 'All '+tot+' boxes are claimed and paid for. '+pl+(b===1?' holds':' hold')+' boxes.'+nt}function claimedN(){let n=0;try{for(const k of POOLS()){const P=S.pools[k];for(const i in P.names)if(P.names[i])n++}}catch(e){}return n}
-const BUILD='1893',BUILT='2026-12-14T23:05:00-05:00';
+const BUILD='1894',BUILT='2026-12-14T23:05:00-05:00';
 function ucRender(){const h=document.querySelector('.ttl');if(!h)return;let p=$('ucp');if(UC.t==null){if(p)p.remove();return}if(!p){p=document.createElement('div');p.id='ucp';p.className='ucp';h.appendChild(p)}
 const nm=UC.n.slice(0,12).map(esc).join(', ')+(UC.n.length>12?' +'+(UC.n.length-12)+' more':'');
 const t1=UC.t+' account'+(UC.t===1?'':'s')+' created so far.';
