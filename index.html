@@ -1469,7 +1469,7 @@ P(19,'Largest run of unanswered points by one team',['under {L} points','over {L
 P(20,'Punt or kickoff return touchdown?',['No','Yes, in Q1','Yes, in Q2','Yes, in Q3','Yes, in Q4'],[1,10,10,10,10],1),
 P(21,'First TD scorer\u2019s jersey number',['odd','even'],1,1),
 P(22,'Gatorade Color',['orange','clear','yellow-green','red-pink','blue','purple'],[4,3,4,5,5,8],1),
-P(23,'Which starting QB throws for more yards?',['Team A','Team B'],2,2)]}
+P(23,'Most QB Yards',['Team A','Team B'],2,2)]}
 const lsSecs=()=>Object.keys(LSSEC).map(Number).sort((a,b)=>a-b).map(k=>LSSEC[k]);
 const LSORD=[1,2,5,14,21,6,7,8,9,13,20,15,16,18,19,11,12,17,23,101,10,3,4,22];
 function lsQ(){const L=S.ls||{},qp=L.qp||{},del=L.del||[],ks=Object.keys(LSSEC).map(Number),SC=lsSecs();const B=lsQdef().filter(q=>!del.includes(q.n)).map(q=>{q.b=LSBY[q.n]||'';q.sec=LSSEC[Math.max(...ks.filter(k=>k<=q.n))];const o=qp[q.n];if(o){if(Array.isArray(o.r)&&o.r.length===q.r.length)q.r=o.r.slice();if(o.w!=null)q.w=o.w;if(o.line!=null&&q.line!=null)q.line=o.line;if(o.t)q.t=o.t;if(o.b!=null)q.b=o.b;if(Array.isArray(o.o)&&o.o.length===q.o.length)q.o=o.o.slice();if(SC.includes(o.sec))q.sec=o.sec}return q});const C=(L.cx||[]).map(x=>({n:x.id,k:x.k,t:x.t,b:x.b||'',o:(x.o||[]).slice(),r:x.r.slice(),w:x.w,sec:SC.includes(x.sec)?x.sec:'Game play',cu:1}));const rk=n=>{const i=LSORD.indexOf(n);return i<0?1000+n:i};return B.concat(C).sort((a,b)=>rk(a.n)-rk(b.n)).map((q,i)=>(q.num=i+1,q))}
@@ -1897,7 +1897,7 @@ let UC={t:null,o:0,b:null,n:[]},ADU={rows:null,err:'',busy:false,at:0,sk:'create
 const fmtDur=s=>{s=Math.round(s||0);if(s<=0)return '–';if(s<60)return '<1m';const m=Math.floor(s/60),h=Math.floor(m/60);return h?h+'h '+String(m%60).padStart(2,'0')+'m':m+'m'};
 const fmtWhen=(iso,dOnly)=>{if(!iso)return '–';const d=new Date(iso);if(dOnly&&!isNaN(d))return d.toLocaleDateString('en-US',{month:'short',day:'numeric'})+(d.getFullYear()===new Date().getFullYear()?'':' '+d.getFullYear());return isNaN(d)?'–':d.toLocaleDateString('en-US',{month:'short',day:'numeric'})+(d.getFullYear()===new Date().getFullYear()?'':' '+d.getFullYear())+', '+d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'})};
 function ucBuyTip(){let tot=0,cl=0,pd=0;try{for(const k of POOLS()){const P=S.pools[k];tot+=NB(k);for(const i in P.names)if(P.names[i]){cl++;if(P.paid&&P.paid[i])pd++}}}catch(e){}const b=UC.b,pl=b+' player'+(b===1?'':'s')+' with an account',nt='';if(!tot)return pl+' '+(b===1?'has':'have')+' claimed boxes so far.';if(!cl)return 'No boxes have been claimed yet.';if(cl<tot)return cl+' of '+tot+' boxes are claimed so far'+(pd?' ('+pd+' paid)':'')+'. '+pl+(b===1?' holds':' hold')+' boxes.'+nt;if(pd<tot)return 'All '+tot+' boxes are claimed. '+(tot-pd)+' still unpaid. '+pl+(b===1?' holds':' hold')+' boxes.'+nt;return 'All '+tot+' boxes are claimed and paid for. '+pl+(b===1?' holds':' hold')+' boxes.'+nt}function claimedN(){let n=0;try{for(const k of POOLS()){const P=S.pools[k];for(const i in P.names)if(P.names[i])n++}}catch(e){}return n}
-const BUILD='1967',BUILT='2026-12-14T23:05:00-05:00';
+const BUILD='1968',BUILT='2026-12-14T23:05:00-05:00';
 function ucRender(){const h=document.querySelector('.ttl');if(!h)return;let p=$('ucp');if(UC.t==null){if(p)p.remove();return}if(!p){p=document.createElement('div');p.id='ucp';p.className='ucp';h.appendChild(p)}
 const nm=UC.n.slice(0,12).map(esc).join(', ')+(UC.n.length>12?' +'+(UC.n.length-12)+' more':'');
 const t1=UC.t+' account'+(UC.t===1?'':'s')+' created so far.';
