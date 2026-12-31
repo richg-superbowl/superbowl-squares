@@ -782,8 +782,8 @@ const SBU='https://enncimfagbwriiywobet.supabase.co',SBK='sb_publishable_RxpwzEX
 function auLoad(){try{const x=JSON.parse(localStorage.getItem('sbauth')||'null');if(x&&x.refresh_token)AU.sess=x}catch(e){}}
 function auStore(){try{if(AU.sess)localStorage.setItem('sbauth',JSON.stringify(AU.sess));else localStorage.removeItem('sbauth')}catch(e){}}
 async function sbReq(path,o){o=o||{};const h=Object.assign({apikey:SBK,'Content-Type':'application/json'},o.headers||{});if(!o.anon){await auFresh();if(AU.sess&&AU.sess.access_token)h.Authorization='Bearer '+AU.sess.access_token}
- let r;try{r=await fetch(SBU+path,{method:o.method||'GET',headers:h,body:o.body?JSON.stringify(o.body):undefined})}catch(e){const x=new Error('Could not reach the server. Check your connection and try again.');x.net=true;throw x}
- let j=null;try{j=await r.json()}catch(e){}
+ let r;const ac=new AbortController(),tm=o.timeout||(/\/functions\/|img|snap|backup|restore|upload|import/i.test(path)?90000:15000),tid=setTimeout(()=>ac.abort(),tm);try{r=await fetch(SBU+path,{method:o.method||'GET',headers:h,body:o.body?JSON.stringify(o.body):undefined,signal:ac.signal})}catch(e){clearTimeout(tid);const slow=e&&e.name==='AbortError',x=new Error(slow?'The server is slow right now. Please try again in a minute.':'Could not reach the server. Check your connection and try again.');x.net=true;x.slow=slow;throw x}
+ let j=null;try{j=await r.json()}catch(e){}clearTimeout(tid);
  if(!r.ok){const m=(j&&(j.msg||j.error_description||j.message||j.error))||('Error '+r.status),x=new Error(m);x.status=r.status;x.code=j&&(j.error_code||j.code);throw x}return j}
 function auSet(j){AU.sess={access_token:j.access_token,refresh_token:j.refresh_token,expires_at:j.expires_at||Math.floor(Date.now()/1000)+(j.expires_in||3600)};if(j.user)AU.user=j.user;auStore()}
 function auClear(){AU.sess=null;auProfile.u=null;AU.user=null;AU.prof=null;auStore()}
@@ -1990,7 +1990,7 @@ let UC={t:null,o:0,b:null,n:[]},ADU={rows:null,err:'',busy:false,at:0,sk:'create
 const fmtDur=s=>{s=Math.round(s||0);if(s<=0)return '–';if(s<60)return '<1m';const m=Math.floor(s/60),h=Math.floor(m/60);return h?h+'h '+String(m%60).padStart(2,'0')+'m':m+'m'};
 const fmtWhen=(iso,dOnly)=>{if(!iso)return '–';const d=new Date(iso);if(dOnly&&!isNaN(d))return d.toLocaleDateString('en-US',{month:'short',day:'numeric'})+(d.getFullYear()===new Date().getFullYear()?'':' '+d.getFullYear());return isNaN(d)?'–':d.toLocaleDateString('en-US',{month:'short',day:'numeric'})+(d.getFullYear()===new Date().getFullYear()?'':' '+d.getFullYear())+', '+d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'})};
 function ucBuyTip(){let tot=0,cl=0,pd=0;try{for(const k of POOLS()){const P=S.pools[k];tot+=NB(k);for(const i in P.names)if(P.names[i]){cl++;if(P.paid&&P.paid[i])pd++}}}catch(e){}const b=UC.b,pl=b+' player'+(b===1?'':'s')+' with an account',nt='';if(!tot)return pl+' '+(b===1?'has':'have')+' claimed boxes so far.';if(!cl)return 'No boxes have been claimed yet.';if(cl<tot)return cl+' of '+tot+' boxes are claimed so far'+(pd?' ('+pd+' paid)':'')+'. '+pl+(b===1?' holds':' hold')+' boxes.'+nt;if(pd<tot)return 'All '+tot+' boxes are claimed. '+(tot-pd)+' still unpaid. '+pl+(b===1?' holds':' hold')+' boxes.'+nt;return 'All '+tot+' boxes are claimed and paid for. '+pl+(b===1?' holds':' hold')+' boxes.'+nt}function claimedN(){let n=0;try{for(const k of POOLS()){const P=S.pools[k];for(const i in P.names)if(P.names[i])n++}}catch(e){}return n}
-const BUILD='2137',BUILT='2026-12-14T23:05:00-05:00';
+const BUILD='2138',BUILT='2026-12-14T23:05:00-05:00';
 function ucRender(){const h=document.querySelector('.ttl');if(!h)return;let p=$('ucp');if(UC.t==null){if(p)p.remove();return}if(!p){p=document.createElement('div');p.id='ucp';p.className='ucp';h.appendChild(p)}
 const nm=UC.n.slice(0,12).map(esc).join(', ')+(UC.n.length>12?' +'+(UC.n.length-12)+' more':'');
 const t1=UC.t+' account'+(UC.t===1?'':'s')+' created so far.';
