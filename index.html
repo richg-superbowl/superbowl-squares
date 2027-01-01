@@ -395,7 +395,7 @@ body:not(.cur-click) table.g td,body:not(.cur-click) table.g td *{cursor:default
 .lsbo{display:block;padding-left:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .lsbo .lsl{display:inline-block;width:1.25em;height:1.25em;line-height:1.25em;text-align:center;border-radius:50%;font-weight:700;margin-right:3px}
 .lsbo i{font-style:normal;font-weight:700;margin-left:3px}
-.mc:has(.lsx.lsnt) .lsr .mut,.mc:has(.lsx.lsnt) .lsr .hb{display:none!important}.mc:has(.lsx.lsnt) .lsr{padding-top:3px!important;padding-bottom:3px!important}
+.mc:has(.lsx.lsnt) .lsr div.mut,.mc:has(.lsx.lsnt) .lsr .hb{display:none!important}.mc:has(.lsx.lsnt) .lsr>div:first-child>div:first-child{font-weight:400!important}.mc:has(.lsx.lsnt) .lsr{padding-top:3px!important;padding-bottom:3px!important}
 .lsbs .lsl{background:#111!important;color:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}.lsbl{display:inline-block;border-bottom:1.2px solid #111;min-width:.9in;height:13px}
 .lst{border-collapse:collapse;width:100%;font-size:6.5pt;table-layout:fixed}
 .lst th,.lst td{border:1px solid #9ca3af;padding:0 1px;text-align:center;overflow:hidden;white-space:nowrap;line-height:1.25}
@@ -2034,7 +2034,7 @@ let UC={t:null,o:0,b:null,n:[]},ADU={rows:null,err:'',busy:false,at:0,sk:'create
 const fmtDur=s=>{s=Math.round(s||0);if(s<=0)return '–';if(s<60)return '<1m';const m=Math.floor(s/60),h=Math.floor(m/60);return h?h+'h '+String(m%60).padStart(2,'0')+'m':m+'m'};
 const fmtWhen=(iso,dOnly)=>{if(!iso)return '–';const d=new Date(iso);if(dOnly&&!isNaN(d))return d.toLocaleDateString('en-US',{month:'short',day:'numeric'})+(d.getFullYear()===new Date().getFullYear()?'':' '+d.getFullYear());return isNaN(d)?'–':d.toLocaleDateString('en-US',{month:'short',day:'numeric'})+(d.getFullYear()===new Date().getFullYear()?'':' '+d.getFullYear())+', '+d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'})};
 function ucBuyTip(){let tot=0,cl=0,pd=0;try{for(const k of POOLS()){const P=S.pools[k];tot+=NB(k);for(const i in P.names)if(P.names[i]){cl++;if(P.paid&&P.paid[i])pd++}}}catch(e){}const b=UC.b,pl=b+' player'+(b===1?'':'s')+' with an account',nt='';if(!tot)return pl+' '+(b===1?'has':'have')+' claimed boxes so far.';if(!cl)return 'No boxes have been claimed yet.';if(cl<tot)return cl+' of '+tot+' boxes are claimed so far'+(pd?' ('+pd+' paid)':'')+'. '+pl+(b===1?' holds':' hold')+' boxes.'+nt;if(pd<tot)return 'All '+tot+' boxes are claimed. '+(tot-pd)+' still unpaid. '+pl+(b===1?' holds':' hold')+' boxes.'+nt;return 'All '+tot+' boxes are claimed and paid for. '+pl+(b===1?' holds':' hold')+' boxes.'+nt}function claimedN(){let n=0;try{for(const k of POOLS()){const P=S.pools[k];for(const i in P.names)if(P.names[i])n++}}catch(e){}return n}
-const BUILD='2180',BUILT='2026-12-14T23:05:00-05:00';
+const BUILD='2181',BUILT='2026-12-14T23:05:00-05:00';
 function ucRender(){const h=document.querySelector('.ttl');if(!h)return;let p=$('ucp');if(UC.t==null){if(p)p.remove();return}if(!p){p=document.createElement('div');p.id='ucp';p.className='ucp';h.appendChild(p)}
 const nm=UC.n.slice(0,12).map(esc).join(', ')+(UC.n.length>12?' +'+(UC.n.length-12)+' more':'');
 const t1=UC.t+' account'+(UC.t===1?'':'s')+' created so far.';
